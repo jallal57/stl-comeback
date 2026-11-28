@@ -111,11 +111,36 @@ label.f { display: block; font-size: 14px; color: var(--muted); margin: 10px 0 4
 .bigtimer .hr { font-size: 15px; }
 
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
-.timer { position: fixed; left: 12px; right: 12px; bottom: calc(68px + var(--safe-b)); z-index: 7; display: flex; align-items: center; gap: 10px; background: #111827; color: #fff; padding: 10px 12px; border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.25); max-width: 700px; margin: 0 auto; }
-.timer-label { flex: 1; font-size: 14px; }
-.timer-time { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.timer-btn { background: rgba(255,255,255,.14); border: 0; color: #fff; border-radius: 9px; padding: 7px 10px; font-size: 14px; cursor: pointer; }
-.timer.end { background: var(--accent); }
+/* Chrono plein écran des ateliers */
+.ft { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; background: #e7ecea; color: #1c1c1a; padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px calc(var(--safe-b) + 16px); transition: background-color .25s; }
+.ft.work { background: var(--accent); color: #fff; }
+.ft.round { background: #d97706; color: #fff; }
+.ft.done { background: var(--card); color: var(--text); }
+@media (prefers-color-scheme: dark) { .ft { background: #262e2c; color: #f1f1ec; } .ft.work { background: #0f766e; } }
+.ft-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.ft-x { background: rgba(127,127,127,.2); border: 0; border-radius: 10px; min-height: 40px; padding: 0 14px; font-weight: 600; color: inherit; }
+.ft-mid { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 8px; min-height: 0; }
+.ft-kind { font-size: 20px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; opacity: .9; }
+.ft-clock { font-weight: 800; font-size: clamp(100px, 36vw, 210px); line-height: .95; font-variant-numeric: tabular-nums; }
+.ft-what { font-size: 26px; font-weight: 700; line-height: 1.15; max-width: 24ch; }
+.ft-what small { display: block; font-size: 15px; font-weight: 500; opacity: .88; margin-top: 4px; }
+.ft-what small.ft-tip { font-size: 17px; font-weight: 600; opacity: 1; margin-top: 10px; }
+.ft-pos { font-size: 15px; font-weight: 600; opacity: .88; }
+.ft-next { font-size: 15px; opacity: .88; }
+.ft-bar { height: 6px; border-radius: 3px; background: rgba(127,127,127,.3); overflow: hidden; }
+.ft-bar i { display: block; height: 100%; background: currentColor; width: 0; }
+.ft-ctl { display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 10px; margin-top: 14px; }
+.ft-ctl button { min-height: 64px; border-radius: 16px; border: 0; background: rgba(127,127,127,.22); color: inherit; font-weight: 700; font-size: 17px; }
+.ft-ctl .main { background: rgba(255,255,255,.92); color: #111; }
+.ft-opts { display: flex; gap: 16px; justify-content: center; margin-top: 10px; font-size: 14px; }
+.ft-opts label { display: flex; align-items: center; gap: 6px; }
+.ft-warn { text-align: center; font-size: 13px; opacity: .9; margin: 8px 0 0; }
+.ex .head .num { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-weight: 800; background: var(--accent-soft); color: var(--accent); flex: none; }
+.ex input[type=text] { margin-top: 8px; }
+.zone.z1 { background: var(--z1); } .zone.z2 { background: var(--z2); } .zone.z3 { background: var(--z3); } .zone.z4 { background: var(--z4); } .zone.z5 { background: #a855f7; } .zone.z6 { background: #b91c1c; } .zone.z7 { background: #111827; }
+ul.seg { list-style: none; padding: 0; } ul.seg li { padding: 5px 0; border-top: 1px solid var(--line); margin: 0; } ul.seg li:first-child { border-top: 0; }
+.ft.z1, .ft.z2 { background: #d1fae5; color: #064e3b; } .ft.z3 { background: #fbbf24; color: #1c1c1a; } .ft.z4 { background: #ef4444; color: #fff; } .ft.z5 { background: #7c3aed; color: #fff; } .ft.z6 { background: #991b1b; color: #fff; } .ft.z7 { background: #111827; color: #fff; }
+.pill.warnp { background: var(--warn-soft); color: var(--warn); }
 
 table.cmp { width: 100%; border-collapse: collapse; font-size: 14px; }
 table.cmp th, table.cmp td { padding: 6px 4px; border-top: 1px solid var(--line); text-align: right; }

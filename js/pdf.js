@@ -1,4 +1,4 @@
-// STL Come-back : bilan PDF avec graphiques (jsPDF, dessin vectoriel)
+// STL Come-back : bilan PDF du cycle 2 (jsPDF, dessin vectoriel)
 function buildReport(state, h) {
   const P = PROGRAM;
   const { jsPDF } = window.jspdf;
@@ -32,7 +32,7 @@ function buildReport(state, h) {
 
   const niceMax = (v) => { if (!(v > 0)) return 1; const p = 10 ** Math.floor(Math.log10(v)); return (Math.ceil((v / p) * 2) / 2) * p; };
   // Graphique en lignes. x = index de séance (0-9) ou index libre ; labels = étiquettes d'abscisse
-  function lineChart(x, y, w, hgt, title, series, { labels = P.order.map((k) => 'S' + k.replace('-', '')), yMax, unit = '' } = {}) {
+  function lineChart(x, y, w, hgt, title, series, { labels = P.order.map((k) => k.replace('-', '')), yMax, unit = '' } = {}) {
     font(9, 'bold'); T(title, x, y);
     const top = y + 3, l = x + 9, r = x + w - 2, b = top + hgt - 7;
     const vals = series.flatMap((s) => s.pts.map((p) => p[1])).filter((v) => v != null);
@@ -43,7 +43,7 @@ function buildReport(state, h) {
     doc.setLineWidth(0.15); doc.setDrawColor(...LIGHT);
     font(6, 'normal', GREY);
     for (let k = 0; k <= 3; k++) { const v = vmin + ((vmax - vmin) * k) / 3; doc.line(l, Y(v), r, Y(v)); T(fmt(v, vmax < 10 ? 1 : 0), l - 1.5, Y(v) + 1, { align: 'right' }); }
-    labels.forEach((lb, i) => { if (n <= 10 || i % 2 === 0) T(lb, X(i), b + 4, { align: 'center' }); });
+    labels.forEach((lb, i) => { if (n <= 12 || i % 2 === 0) T(lb, X(i), b + 4, { align: 'center' }); });
     for (const s of series) {
       const pts = s.pts.filter((p) => p[1] != null);
       if (!pts.length) continue;
@@ -80,15 +80,16 @@ function buildReport(state, h) {
   }
 
   // ---------- Page 1 : synthèse et tests ----------
-  header('Bilan du cycle 1 - Réathlétisation');
+  header('Bilan du cycle 2 - Cross-training en ateliers');
   let y = 36;
   font(10, 'normal');
   T(`Période : ${dates.length ? frDate(dates[0]) + ' au ' + frDate(dates[dates.length - 1]) : '-'}`, M, y);
-  T(`Assiduité : ${done.length} / 10 séances`, M, y + 5.5);
-  T(`FC max utilisée : ${h.hrMax} bpm`, M, y + 11);
-  const totalKg = done.reduce((a, k) => a + h.tonnage(state.logs[k]), 0);
-  const totalKm = done.reduce((a, k) => a + (num(state.logs[k].cardio?.distance) || 0), 0);
-  T(`Volume total soulevé : ${fmt(totalKg, 0)} kg  -  Distance totale à vélo : ${fmt(totalKm)} km`, M, y + 16.5);
+  T(`Assiduité : ${done.length} / ${P.order.length} séances`, M, y + 5.5);
+  T(`Puissance de référence (test 20 min) : ${h.p20 ? h.p20 + ' W' : '-'}`, M, y + 11);
+  const totalSec = done.reduce((a, k) => a + (state.logs[k].circuitSec || 0) + (state.logs[k].finisherSec || 0), 0);
+  const km = done.reduce((a, k) => a + (num(state.logs[k].cardio?.distance) || 0), 0);
+  const rpes = done.map((k) => num(state.logs[k].after?.rpe)).filter((v) => v != null);
+  T(`Chrono : ${Math.round(totalSec / 60)} min d'ateliers  -  Vélo : ${fmt(km)} km  -  Effort moyen : ${rpes.length ? fmt(rpes.reduce((a, b) => a + b, 0) / rpes.length) : '-'} / 10`, M, y + 16.5);
   font(8, 'normal', GREY); T(`Document créé le ${frDate(new Date().toISOString().slice(0, 10))}`, W - M, y, { align: 'right' });
   y += 26;
 
@@ -110,7 +111,7 @@ function buildReport(state, h) {
   y += 14;
 
   y = sectionTitle('Condition physique : avant / après', y);
-  const keyTests = ['chair', 'plank', 'bikeDist', 'bikeRec'].map((id) => P.tests.find((t) => t.id === id));
+  const keyTests = ['chair', 'plank', 'squat1', 'p20'].map((id) => P.tests.find((t) => t.id === id));
   const cw = (W - 2 * M - 9) / 4;
   keyTests.forEach((f, i) => pairBars(M + i * (cw + 3), y, cw, 46, f));
   y += 52;
@@ -119,45 +120,48 @@ function buildReport(state, h) {
   const mw = (W - 2 * M - 12) / 5;
   meas.forEach((f, i) => pairBars(M + i * (mw + 3), y, mw, 44, f));
 
-  // ---------- Page 2 : progression des charges ----------
-  y = newPage('Progression des charges');
-  font(9, 'normal', GREY);
-  T('Charge maximale utilisée à chaque séance (kg). Une courbe qui monte = progression de la force.', M, y - 2);
-  y += 4;
-  const loadEx = Object.keys(P.exercises).filter((id) => P.exercises[id].load && P.exercises[id].cat !== 'coreRep');
-  const withData = loadEx.filter((id) => done.some((k) => state.logs[k].ex?.[id]?.sets?.some((s) => s && s.done && num(s.kg))));
-  if (!withData.length) { font(10, 'italic', GREY); T('Aucune charge enregistrée pour le moment.', M, y + 6); }
-  const gw = (W - 2 * M - 8) / 3, gh = 40;
-  withData.forEach((id, i) => {
-    const ex = P.exercises[id], sess = ex.cat && P.sessions.A.list.includes(id) ? 'A' : 'B';
-    const keys = P.order.filter((k) => k.endsWith(sess));
-    const pts = keys.map((k, j) => { const sets = state.logs[k]?.status === 'done' ? (state.logs[k].ex?.[id]?.sets || []).filter((s) => s && s.done && num(s.kg)) : []; return [j, sets.length ? Math.max(...sets.map((s) => +s.kg)) : null]; });
-    const cx = M + (i % 3) * (gw + 4), cy = y + Math.floor(i / 3) * (gh + 6);
-    lineChart(cx, cy, gw, gh, ex.name.replace(/\s*\(.*\)/, ''), [{ name: 'kg', color: sess === 'A' ? TEAL : AMBER, pts }], { labels: keys.map((k) => 'S' + k.split('-')[0]), unit: 'kg' });
-  });
-
-  // ---------- Page 3 : vélo, ressentis, suite ----------
-  y = newPage('Endurance, ressentis et suite');
+  // ---------- Page 2 : effort, ressentis, ateliers, suite ----------
+  y = newPage('Effort, ressentis et ateliers');
   const idx = (k) => P.order.indexOf(k);
-  lineChart(M, y, (W - 2 * M) / 2 - 3, 52, 'Vélo : distance par séance (km)', [{ name: 'km', color: TEAL, pts: done.map((k) => [idx(k), num(state.logs[k].cardio?.distance)]) }], { unit: 'km' });
-  lineChart(W / 2 + 3, y, (W - 2 * M) / 2 - 3, 52, 'Vélo : fréquence cardiaque (bpm)', [
-    { name: 'FC moyenne', color: RED, pts: done.map((k) => [idx(k), num(state.logs[k].cardio?.hrAvg)]) },
-    { name: 'FC max', color: VIOLET, pts: done.map((k) => [idx(k), num(state.logs[k].cardio?.hrMax)]) }]);
-  y += 64;
-  lineChart(M, y, (W - 2 * M) / 2 - 3, 52, 'Volume soulevé par séance (kg x rep.)', [
-    { name: 'Haut (A)', color: TEAL, pts: done.filter((k) => k.endsWith('A')).map((k) => [idx(k), h.tonnage(state.logs[k])]) },
-    { name: 'Bas (B)', color: AMBER, pts: done.filter((k) => k.endsWith('B')).map((k) => [idx(k), h.tonnage(state.logs[k])]) }]);
+  lineChart(M, y, (W - 2 * M) / 2 - 3, 52, 'Effort ressenti par séance (1-10)', [{ name: 'Effort', color: TEAL, pts: done.map((k) => [idx(k), num(state.logs[k].after?.rpe)]) }], { yMax: 10 });
   lineChart(W / 2 + 3, y, (W - 2 * M) / 2 - 3, 52, 'Douleurs et forme après la séance (0-10)', [
     { name: 'Dos', color: RED, pts: done.map((k) => [idx(k), num(state.logs[k].after?.back)]) },
     { name: 'Épaule', color: VIOLET, pts: done.map((k) => [idx(k), num(state.logs[k].after?.shoulder)]) },
     { name: 'Forme', color: GREEN, pts: done.map((k) => [idx(k), num(state.logs[k].after?.energy)]) }], { yMax: 10 });
   y += 66;
+  lineChart(M, y, (W - 2 * M) / 2 - 3, 48, 'Cardio vélo : watts moyens par séance', [
+    { name: 'Séance A', color: TEAL, pts: done.filter((k) => k.endsWith('A')).map((k) => [idx(k), num(state.logs[k].cardio?.watts)]) },
+    { name: 'Séance B', color: AMBER, pts: done.filter((k) => k.endsWith('B')).map((k) => [idx(k), num(state.logs[k].cardio?.watts)]) }], { unit: 'W' });
+  lineChart(W / 2 + 3, y, (W - 2 * M) / 2 - 3, 48, 'Cardio vélo : distance par séance (km)', [{ name: 'km', color: AMBER, pts: done.map((k) => [idx(k), num(state.logs[k].cardio?.distance)]) }], { unit: 'km' });
+  y += 62;
 
-  const notes = done.filter((k) => state.logs[k].after?.notes).map((k) => `S${k.replace('-', '')} : ${state.logs[k].after.notes}`);
+  // Charges et variantes notées sur chaque atelier, semaine par semaine
+  for (const s of ['A', 'B']) {
+    const S = P.sessions[s], nW = P.nWeeks, c0 = 62, cw = (W - M - c0) / nW;
+    if (y > 200) y = newPage('Ateliers');
+    y = sectionTitle(`Séance ${s} · ${S.name} : charges et variantes notées`, y);
+    font(7, 'bold', GREY); T('Atelier', M, y); for (let w = 1; w <= nW; w++) T(`S${w}`, c0 + (w - 1) * cw, y);
+    y += 1.5;
+    for (const id of S.list) {
+      const cells = []; let hRow = 1;
+      for (let w = 1; w <= nW; w++) { const L = state.logs[`${w}-${s}`]; const v = L?.status === 'done' ? L.ex?.[id] || '' : ''; const lines = doc.splitTextToSize(clean(v || '·'), cw - 1.5).slice(0, 3); cells.push(lines); hRow = Math.max(hRow, lines.length); }
+      const nameLines = doc.splitTextToSize(clean(P.exercises[id].name), c0 - M - 2).slice(0, 2); hRow = Math.max(hRow, nameLines.length);
+      if (y + hRow * 3.2 + 3 > 282) { y = newPage('Ateliers'); }
+      doc.setDrawColor(...LIGHT); doc.setLineWidth(0.15); doc.line(M, y + 0.8, W - M, y + 0.8);
+      y += 4;
+      font(7.5, 'normal'); doc.text(nameLines, M, y);
+      font(7, 'normal', [60, 60, 56]); cells.forEach((ls, i) => doc.text(ls, c0 + i * cw, y));
+      y += hRow * 3.2;
+    }
+    y += 6;
+  }
+
+  const notes = done.filter((k) => state.logs[k].after?.notes).map((k) => `${k.replace('-', '')} : ${state.logs[k].after.notes}`);
   if (notes.length) {
+    if (y > 240) y = newPage('Notes');
     y = sectionTitle('Notes des séances', y);
     font(8.5, 'normal');
-    for (const n of notes) { const lines = doc.splitTextToSize(clean(n), W - 2 * M); if (y + lines.length * 4 > 280) y = newPage('Endurance, ressentis et suite'); doc.text(lines, M, y); y += lines.length * 4 + 1.5; }
+    for (const n of notes) { const lines = doc.splitTextToSize(clean(n), W - 2 * M); if (y + lines.length * 4 > 280) y = newPage('Notes'); doc.text(lines, M, y); y += lines.length * 4 + 1.5; }
     y += 4;
   }
 

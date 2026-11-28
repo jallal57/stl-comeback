@@ -1,7 +1,7 @@
 {
   "name": "STL Come-back",
   "short_name": "STL Come-back",
-  "description": "Programme de réathlétisation : musculation et vélo.",
+  "description": "Cross-training en ateliers, épaule protégée.",
   "lang": "fr",
   "start_url": "./index.html",
   "scope": "./",

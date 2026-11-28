@@ -33,20 +33,30 @@
 
   // Audio (bip de fin de récupération / changement de phase)
   let actx;
-  function beep(times = 1) {
+  function beep(times = 1, freq = 880, vib = 200) {
     try {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
       for (let i = 0; i < times; i++) {
         const o = actx.createOscillator(), g = actx.createGain();
-        o.frequency.value = 880; o.connect(g); g.connect(actx.destination);
+        o.frequency.value = freq; o.connect(g); g.connect(actx.destination);
         const t0 = actx.currentTime + i * 0.25;
         g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.4, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.18);
         o.start(t0); o.stop(t0 + 0.2);
       }
     } catch (e) {}
-    if (navigator.vibrate) navigator.vibrate(200);
+    if (navigator.vibrate) navigator.vibrate(vib);
   }
-  document.addEventListener('touchstart', () => { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) {} }, { once: true });
+  const unlockAudio = () => { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) {} };
+  ['touchstart', 'click'].forEach((ev) => document.addEventListener(ev, unlockAudio, { passive: true }));
+
+  // Signaux sonores intermédiaires : mi-parcours (2 bips graves) et décompte des 5 dernières secondes (bip court par seconde)
+  function cues(marks, prefix, left, total) {
+    if (left <= 0) return;
+    if (total >= 20 && left <= total / 2 && left > 5 && !marks.has(prefix + 'h')) { marks.add(prefix + 'h'); beep(2, 600, [120, 80, 120]); toast('Mi-parcours'); }
+    const sec = Math.ceil(left);
+    if (total > 5 && sec <= 5 && !marks.has(prefix + sec)) { marks.add(prefix + sec); beep(1, 1200, 80); }
+  }
 
   let wakeLock = null;
   async function keepAwake(on) {
@@ -60,8 +70,8 @@
   const timerEl = $('#timer');
   let rest = null;
   function startRest(seconds, label) {
-    rest = { end: Date.now() + seconds * 1000, label, fired: false };
-    timerEl.hidden = false; timerEl.classList.remove('end');
+    rest = { end: Date.now() + seconds * 1000, total: seconds, label, fired: false, marks: new Set() };
+    timerEl.hidden = false; timerEl.classList.remove('end'); keepAwake(true);
     tickRest();
   }
   function tickRest() {
@@ -69,11 +79,12 @@
     const left = (rest.end - Date.now()) / 1000;
     $('#timerLabel').textContent = left > 0 ? rest.label : 'C’est reparti !';
     $('#timerTime').textContent = mmss(left);
+    cues(rest.marks, '', left, rest.total);
     if (left <= 0 && !rest.fired) { rest.fired = true; timerEl.classList.add('end'); beep(3); setTimeout(() => { if (rest && rest.fired) stopRest(); }, 6000); }
   }
-  function stopRest() { rest = null; timerEl.hidden = true; }
+  function stopRest() { rest = null; timerEl.hidden = true; if (!(ride && ride.running)) keepAwake(false); }
   $('#timerStop').onclick = stopRest;
-  $('#timerPlus').onclick = () => { if (rest) { rest.end += 15000; rest.fired = false; timerEl.classList.remove('end'); } };
+  $('#timerPlus').onclick = () => { if (rest) { rest.end += 15000; rest.fired = false; [1, 2, 3, 4, 5].forEach((n) => rest.marks.delete('' + n)); timerEl.classList.remove('end'); } };
 
   // ---------- Minuteur vélo ----------
   let ride = null; // {key, start, acc, running, lastIdx}
@@ -89,6 +100,7 @@
     const key = ride.key, s = segs(key), st = rideState(key);
     if (st.i !== ride.lastIdx) { if (ride.lastIdx != null) beep(st.i >= s.length ? 3 : 2); ride.lastIdx = st.i; document.querySelectorAll('.seglist li').forEach((li, i) => li.classList.toggle('now', i === st.i)); }
     if (st.i >= s.length) { box.style.background = 'var(--accent-soft)'; box.innerHTML = `<div class="lab">Terminé · ${mmss(st.total)}</div><div class="hr">Note ta distance et ta FC ci-dessous.</div>`; ride.running = false; keepAwake(false); return; }
+    if (ride.running) cues(ride.marks, st.i + '-', st.left, s[st.i][0] * 60);
     const [, z, lab] = s[st.i], [lo, hi] = zoneBpm(z);
     box.style.background = zoneColor(z);
     box.innerHTML = `<div class="lab">${esc(lab)}</div><div class="clock">${mmss(st.left)}</div><div class="hr">${esc(zone(z).name)} · <b>${lo}–${hi} bpm</b> · ${esc(zone(z).talk)}</div><div class="small">Temps total ${mmss(st.total)}${ride.running ? '' : ' · en pause'}</div>`;
@@ -292,7 +304,7 @@
       else if (b.dataset.after) { const [f, n] = b.dataset.after.split('|'); L().after[f] = +n; b.parentElement.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); save(); painWarn(key); }
       else if (b.dataset.ride) {
         const a = b.dataset.ride;
-        if (a === 'start') { if (!ride || ride.key !== key) ride = { key, acc: 0, start: Date.now(), running: true, lastIdx: null }; else if (!ride.running) { ride.start = Date.now(); ride.running = true; } keepAwake(true); beep(1); }
+        if (a === 'start') { if (!ride || ride.key !== key) ride = { key, acc: 0, start: Date.now(), running: true, lastIdx: null, marks: new Set() }; else if (!ride.running) { ride.start = Date.now(); ride.running = true; } keepAwake(true); beep(1); }
         if (a === 'pause' && ride && ride.running) { ride.acc = rideElapsed(); ride.running = false; keepAwake(false); }
         if (a === 'reset') { ride = null; keepAwake(false); $('#ridebox').innerHTML = '<div class="lab">Minuteur vélo</div><div class="hr">Prêt.</div>'; $('#ridebox').style.background = 'var(--accent-soft)'; document.querySelectorAll('.seglist li').forEach((li) => li.classList.remove('now')); return; }
         renderRide();

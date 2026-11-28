@@ -259,6 +259,8 @@
     // Ateliers
     html += `<div class="section-title">${nx()} · Les ${S.list.length} ateliers · ${W.rounds} tours</div>
       <div class="card"><p class="small" style="margin:0 0 10px">Enchaîne les ateliers dans l’ordre : <b>${W.work}" de travail</b>, <b>${W.rest}" de récup</b> (le temps de passer à l’atelier suivant), puis <b>${tSec(W.br)}</b> de récup à la fin de chaque tour. Le chrono annonce chaque atelier et bipe à mi-parcours et sur les 5 dernières secondes.</p>
+      <div class="small" style="margin:0 0 6px"><b>Avant de commencer, regarde les ${S.list.length} vidéos :</b></div>
+      <div class="vids">${S.list.map((id, i) => { const ex = P.exercises[id], v = ex.video || ex.videoAlt; return v ? `<a class="video" href="${v}" target="_blank" rel="noopener">▶ ${i + 1}. ${esc(ex.name.replace(/\s*\(.*\)/, ''))}</a>` : `<span class="pill grey">${i + 1}. ${esc(ex.name)} : pas de vidéo</span>`; }).join('')}</div>
       <button class="btn block" data-timer="circuit">▶ Lancer le chrono des ateliers · ${mins(P.duration(C))}</button>${log.circuitSec ? `<div class="muted small" style="margin-top:6px">Ateliers chronométrés : ${mmss(log.circuitSec)}</div>` : ''}</div>`;
     S.list.forEach((id, i) => {
       const ex = P.exercises[id], last = lastNote(id, key);

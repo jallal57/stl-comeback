@@ -1,10 +1,10 @@
 // STL Come-back : contenu du programme
 // Cycle 2 · Cross-training en ateliers (6 semaines, 2 séances / semaine)
 // Les vidéos « yt() » ont été vérifiées (existence + titre) via l'API oEmbed de YouTube le 29/10/2026.
-// Les nouveaux ateliers renvoient vers une recherche YouTube (« ytq() ») : le lien ne peut pas casser.
+// Vidéos des nouveaux ateliers (marche du fermier, rameur, soulevé de terre kettlebell, lancer de ballon,
+// fentes arrière, tirage élastique) : trouvées par recherche web le 28/11/2026, en français quand c'était possible.
 
 const yt = (id) => `https://www.youtube.com/watch?v=${id}`;
-const ytq = (q) => `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
 
 const PROGRAM = {
   title: 'STL Come-back',
@@ -64,7 +64,7 @@ const PROGRAM = {
     farmer: {
       tip: 'Épaules basses, buste droit, petits pas rapides.',
       name: 'Marche du fermier (deux charges)', shoulder: 'deux bras', kind: 'charge',
-      muscles: 'Gainage, avant-bras, stabilité des épaules', video: null, videoAlt: ytq('marche du fermier farmer walk technique'),
+      muscles: 'Gainage, avant-bras, stabilité des épaules', video: yt('C-WP-tsb01c'), videoAlt: yt('yy-xTL4jdjY'),
       cues: ['Une charge dans chaque main, toujours le même poids des deux côtés', 'Épaules basses et en arrière, buste droit, petits pas rapides', 'Faire des allers-retours sur 10 à 15 m'],
       caution: 'Épaule : charge légère au départ (4 à 8 kg par main). Jamais une seule charge d’un côté. Arrêter si l’épaule opérée tire.',
       alt: 'Tenue statique des deux charges, debout, bras le long du corps.',
@@ -82,7 +82,7 @@ const PROGRAM = {
     rameur: {
       tip: 'Jambes, buste, bras. Coudes près du corps.',
       name: 'Rameur', shoulder: 'deux bras', kind: 'cardio',
-      muscles: 'Cardio, jambes, dos', video: null, videoAlt: ytq('technique rameur concept2 débutant'),
+      muscles: 'Cardio, jambes, dos', video: yt('xUPQme4Mbiw'), videoAlt: yt('GG_z7CnOWMI'),
       cues: ['Ordre : jambes, puis buste, puis bras ; retour dans l’ordre inverse', 'Tirer la poignée jusqu’au bas des côtes, coudes près du corps', 'Cadence modérée (22 à 26 coups/min) : c’est la poussée des jambes qui compte'],
       caution: 'Épaule : tirage à deux bras uniquement, coudes près du corps. Si l’épaule gêne, remplacer par le vélo.',
       alt: 'Vélo.',
@@ -90,7 +90,7 @@ const PROGRAM = {
     kbdeadlift: {
       tip: 'Dos plat, ce sont les hanches qui travaillent.',
       name: 'Soulevé de terre kettlebell depuis une box', shoulder: 'deux bras', kind: 'charge',
-      muscles: 'Fessiers, ischio-jambiers, dos', video: null, videoAlt: ytq('soulevé de terre kettlebell technique débutant'),
+      muscles: 'Fessiers, ischio-jambiers, dos', video: yt('7SeG6G64zCA'), videoAlt: yt('dKb9-lTa8dQ'),
       cues: ['Kettlebell posée sur une box basse ou un step (on ne descend pas jusqu’au sol)', 'Reculer les fesses, dos plat, saisir la poignée à deux mains, bras tendus', 'Se relever en poussant dans les talons et en serrant les fessiers'],
       caution: 'Dos (lombalgie récente) : charge modérée, dos neutre, aucune douleur. Les bras ne tirent pas : ce sont les hanches qui travaillent.',
       alt: 'Pont fessier au sol.',
@@ -98,7 +98,7 @@ const PROGRAM = {
     medball: {
       tip: 'Deux mains, à hauteur de poitrine, jamais au-dessus de la tête.',
       name: 'Lancer de ballon médicinal poitrine (deux mains)', shoulder: 'deux bras', kind: 'charge',
-      muscles: 'Pectoraux, triceps, gainage, explosivité', video: null, videoAlt: ytq('medicine ball chest pass mur deux mains'),
+      muscles: 'Pectoraux, triceps, gainage, explosivité', video: yt('0lokMwv2tq4'), videoAlt: yt('FKReJaAUKsk'),
       cues: ['Face à un mur, à 1 à 2 m, ballon tenu à deux mains contre la poitrine', 'Pousser le ballon droit devant, à hauteur de poitrine, et le rattraper à deux mains', 'Semaines 1-2 : pousser sans lâcher le ballon'],
       caution: 'Épaule : ballon léger (1 à 3 kg), jamais au-dessus de la tête, toujours à deux mains.',
       alt: 'Poussée à deux mains d’un élastique accroché derrière soi.',
@@ -106,7 +106,7 @@ const PROGRAM = {
     fentes: {
       tip: 'Buste droit, genou arrière vers le sol, pousse dans le talon avant.',
       name: 'Fentes arrière alternées', shoulder: 'repos', kind: 'charge',
-      muscles: 'Fessiers, quadriceps, équilibre', video: null, videoAlt: ytq('fente arrière alternée technique'),
+      muscles: 'Fessiers, quadriceps, équilibre', video: yt('Zz8DrsAUIZo'), videoAlt: yt('9i4YcNHiKbU'),
       cues: ['Reculer une jambe, descendre le genou arrière vers le sol, buste droit', 'Revenir en poussant dans le talon de la jambe avant, alterner', 'Amplitude confortable, sans à-coups'],
       caution: 'Poids du corps au départ, puis haltères légers bras le long du corps, des deux côtés. Se tenir à une barre si l’équilibre manque.',
       alt: 'Step-up sur box.',
@@ -114,7 +114,7 @@ const PROGRAM = {
     tirage: {
       tip: 'Deux bras, coudes près du corps, serre les omoplates.',
       name: 'Tirage horizontal à l’élastique (deux bras)', shoulder: 'deux bras', kind: 'charge',
-      muscles: 'Milieu du dos, arrière d’épaule, coiffe', video: yt('w2Q7LbkhtLI'), videoAlt: yt('EL147ZCxp9s'),
+      muscles: 'Milieu du dos, arrière d’épaule, coiffe', video: yt('iHk47Ot8WL4'), videoAlt: yt('WugbiYEF5z4'),
       cues: ['Élastique accroché à hauteur de poitrine, une poignée dans chaque main', 'Tirer vers le nombril en serrant les omoplates, coudes près du corps', 'Revenir lentement, sans hausser les épaules'],
       caution: 'Épaule : toujours à deux bras, élastique léger à moyen, aucune douleur.',
       alt: 'Rowing assis à la poulie basse, prise neutre.',

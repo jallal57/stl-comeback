@@ -213,7 +213,7 @@
       <div class="small" style="opacity:.85">${P.cycle}</div>
       <h2 style="margin:2px 0 0">${doneN === 0 ? `Bienvenue${name} !` : doneN === N ? `Cycle terminé${name} !` : `Bravo${name}, continue !`}</h2>
       <div class="progress"><div style="width:${(doneN / N) * 100}%"></div></div>
-      <div class="small muted">${doneN} / ${N} séances · ${P.nWeeks} semaines · ≈ 50 à 65 min par séance</div>
+      <div class="small muted">${doneN} / ${N} séances · ${P.nWeeks} semaines · ≈ 90 à 100 min par séance</div>
       ${next ? `<div style="margin-top:12px"><button class="btn white block" data-go="s/${next}">${state.logs[next] ? 'Reprendre' : 'Commencer'} : ${sessLabel(next)}</button></div>`
              : `<div style="margin-top:12px"><button class="btn white block" data-go="tests">Voir et exporter le bilan</button></div>`}
     </div>`;

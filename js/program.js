@@ -12,18 +12,18 @@ const PROGRAM = {
 
   // Format des ateliers par semaine : travail / récup (s), nombre de tours, récup entre tours (s), effort visé, finisher
   weeks: [
-    { n: 1, name: 'Découverte', work: 30, rest: 30, rounds: 2, br: 90, rpe: '5', finisher: 0,
-      goal: "Apprendre les 6 ateliers et le rythme 30\"/30\". Effort facile (5/10) : on cherche les bonnes charges et les bonnes variantes. Bilan de départ à la séance A." },
+    { n: 1, name: 'Découverte', work: 30, rest: 30, rounds: 3, br: 90, rpe: '5', finisher: 0,
+      goal: "Apprendre les 6 ateliers et le rythme 30\"/30\" sur 3 tours. Effort facile (5/10) : on cherche les bonnes charges et les bonnes variantes. Bilan de départ à la séance A." },
     { n: 2, name: 'Ancrage', work: 30, rest: 30, rounds: 3, br: 90, rpe: '6', finisher: 4,
-      goal: "Un tour de plus. Toujours 30\"/30\", effort modéré (6/10). Premier finisher court en fin de séance." },
+      goal: "Même format, effort modéré (6/10). Premier finisher court en fin d'ateliers." },
     { n: 3, name: 'Développement', work: 40, rest: 20, rounds: 3, br: 90, rpe: '7', finisher: 6,
       goal: "L'effort passe à 40\" et la récup tombe à 20\". Les ateliers s'enchaînent vraiment : effort 7/10." },
-    { n: 4, name: 'Intensification', work: 40, rest: 20, rounds: 4, br: 90, rpe: '7-8', finisher: 8,
-      goal: "4 tours en 40\"/20\" : la semaine la plus volumineuse. Garder une technique propre jusqu'au dernier tour." },
-    { n: 5, name: 'Pic', work: 45, rest: 15, rounds: 4, br: 120, rpe: '8', finisher: 8,
-      goal: "45\"/15\" : récup très courte, c'est la semaine la plus intense du cycle (8/10). 2' entre les tours pour souffler." },
-    { n: 6, name: 'Récupération & bilan', work: 30, rest: 30, rounds: 2, br: 90, rpe: '5-6', finisher: 0,
-      goal: "On redescend en 30\"/30\" sur 2 tours pour récupérer, puis bilan final à la séance B. Export du bilan PDF." },
+    { n: 4, name: 'Intensification', work: 40, rest: 20, rounds: 4, br: 60, rpe: '7-8', finisher: 0,
+      goal: "4 tours en 40\"/20\" avec seulement 1' entre les tours : la semaine la plus volumineuse. Pas de finisher, le vélo est long. Garder une technique propre jusqu'au dernier tour." },
+    { n: 5, name: 'Pic', work: 45, rest: 15, rounds: 3, br: 120, rpe: '8', finisher: 3,
+      goal: "45\"/15\" : récup très courte, c'est la semaine la plus intense du cycle (8/10). 3 tours, 2' entre les tours pour souffler, finisher très court." },
+    { n: 6, name: 'Récupération & bilan', work: 30, rest: 30, rounds: 3, br: 90, rpe: '5-6', finisher: 0,
+      goal: "On redescend en 30\"/30\" pour récupérer, puis bilan final à la séance B. Export du bilan PDF." },
   ],
 
   // Les ateliers. shoulder : 'repos' (épaule au repos) ou 'deux bras' (épaule sollicitée, toujours à deux bras, sous la hauteur des épaules)

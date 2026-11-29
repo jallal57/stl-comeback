@@ -1,8 +1,6 @@
 // STL Come-back : contenu du programme
 // Cycle 2 · Cross-training en ateliers (6 semaines, 2 séances / semaine)
-// Les vidéos « yt() » ont été vérifiées (existence + titre) via l'API oEmbed de YouTube le 29/10/2026.
-// Vidéos des nouveaux ateliers (marche du fermier, extension triceps, soulevé de terre kettlebell, lancer de ballon,
-// fentes arrière, tirage élastique) : trouvées par recherche web le 28/11/2026, en français quand c'était possible.
+// Les vidéos « yt() » ont toutes été vérifiées (existence + titre) via l'API oEmbed de YouTube le 29/11/2026.
 
 const yt = (id) => `https://www.youtube.com/watch?v=${id}`;
 

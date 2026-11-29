@@ -1,7 +1,7 @@
 // STL Come-back : contenu du programme
 // Cycle 2 · Cross-training en ateliers (6 semaines, 2 séances / semaine)
 // Les vidéos « yt() » ont été vérifiées (existence + titre) via l'API oEmbed de YouTube le 29/10/2026.
-// Vidéos des nouveaux ateliers (marche du fermier, SkiErg, soulevé de terre kettlebell, lancer de ballon,
+// Vidéos des nouveaux ateliers (marche du fermier, extension triceps, soulevé de terre kettlebell, lancer de ballon,
 // fentes arrière, tirage élastique) : trouvées par recherche web le 28/11/2026, en français quand c'était possible.
 
 const yt = (id) => `https://www.youtube.com/watch?v=${id}`;
@@ -79,13 +79,13 @@ const PROGRAM = {
     },
 
     // ---------- Séance B : corps entier (épaule seulement à deux bras) ----------
-    skierg: {
-      tip: 'Mains à hauteur des épaules, jamais plus haut. Pousse vers le bas avec le gainage.',
-      name: 'SkiErg (amplitude courte)', shoulder: 'deux bras', kind: 'cardio',
-      muscles: 'Cardio, gainage, dos, triceps', video: yt('9Jqcxr8Iq5E'), videoAlt: yt('tJU6VGbGEaI'),
-      cues: ['Version adaptée à l’épaule : les mains partent à hauteur des épaules, jamais au-dessus de la tête', 'Tirer les deux poignées vers le bas en fléchissant légèrement les hanches et les genoux, bras presque tendus', 'Remonter en douceur jusqu’à hauteur des épaules seulement ; c’est le gainage et les hanches qui donnent la puissance'],
-      caution: 'Épaule : la technique habituelle du SkiErg part bras au-dessus de la tête, c’est exclu ici. Toujours à deux bras, amplitude courte, résistance basse (damper 3 à 5). Si l’épaule gêne, remplacer par le vélo.',
-      alt: 'Vélo.',
+    triceps: {
+      tip: 'Coudes collés au corps, seuls les avant-bras bougent.',
+      name: 'Extension triceps à la poulie ou à l’élastique (deux bras)', shoulder: 'deux bras', kind: 'charge',
+      muscles: 'Triceps, gainage', video: yt('jUUtHr42ra0'), videoAlt: yt('IH3w7O5UWKU'),
+      cues: ['Debout face à la poulie haute (corde ou barre) ou à un élastique accroché en hauteur, une main de chaque côté', 'Coudes collés contre le corps, à hauteur de la taille : pousser vers le bas jusqu’à bras tendus', 'Remonter lentement jusqu’à hauteur de poitrine, sans que les coudes avancent ni que les épaules montent'],
+      caution: 'Épaule : les coudes restent le long du corps, les mains ne remontent jamais au-dessus de la poitrine. Toujours à deux bras, charge légère. Version au-dessus de la tête exclue.',
+      alt: 'Curl biceps aux haltères, deux bras ensemble, coudes collés au corps.',
     },
     kbdeadlift: {
       tip: 'Dos plat, ce sont les hanches qui travaillent.',
@@ -133,7 +133,7 @@ const PROGRAM = {
     A: { name: 'Jambes, cardio & gainage', short: 'Jambes & cardio', list: ['squatbox', 'velo', 'stepup', 'hipthrust', 'farmer', 'deadbug'],
          finisher: { name: 'EMOM squats sur box', how: 'Au début de chaque minute : 10 squats sur box au poids du corps, puis récupère jusqu’à la minute suivante.', reps: '10 squats', video: null },
          cooldown: ['Vélo très facile 3 min', 'Quadriceps debout en se tenant – 2 × 20 s par jambe', 'Fessiers allongée (jambe en « 4 ») – 2 × 20 s', 'Ischio-jambiers allongée avec une sangle – 2 × 20 s', 'Respiration lente allongée, 1 min'] },
-    B: { name: 'Corps entier', short: 'Corps entier', list: ['skierg', 'kbdeadlift', 'medball', 'fentes', 'tirage', 'pallof'],
+    B: { name: 'Corps entier', short: 'Corps entier', list: ['triceps', 'kbdeadlift', 'medball', 'fentes', 'tirage', 'pallof'],
          finisher: { name: 'Tabata vélo', how: '20" d’accélération sur le vélo / 10" de pédalage très lent. Aucune sollicitation de l’épaule.', reps: 'vélo', video: null, tabata: true },
          cooldown: ['Vélo très facile 3 min', 'Étirement pectoraux au mur, bras bas (sans douleur) – 2 × 20 s', 'Étirement dos : mains sur un banc, reculer les fesses – 2 × 20 s', 'Mollets contre le mur – 20 s par jambe', 'Respiration lente allongée, 1 min'] },
   },
@@ -153,7 +153,7 @@ const PROGRAM = {
     ],
     B: [
       { id: 'squatbanc', name: 'Assis-debout du banc au poids du corps', dose: '10 répétitions lentes', video: yt('D1IEI-lfLxU') },
-      { id: 'tour', name: 'Tour d’essai des ateliers', dose: '1 tour à vide, 20" par atelier, pour régler SkiErg, élastique et charges', video: null },
+      { id: 'tour', name: 'Tour d’essai des ateliers', dose: '1 tour à vide, 20" par atelier, pour régler poulie, élastique et charges', video: null },
     ],
     full: { name: 'Routine guidée complète (7 min, kinésithérapeute)', video: yt('fc3K0AeEEdk') },
   },
@@ -199,7 +199,7 @@ const PROGRAM = {
   why: [
     ['Ateliers enchaînés', 'Le format cross-training (travail court, récup courte, plusieurs tours) fait travailler en même temps la force et le cardio, en moins de temps.'],
     ['Progression par le temps', 'On ne change pas les exercices : on allonge le travail (30" → 45"), on raccourcit la récup (30" → 15") et on ajoute des tours. Plus simple et plus sûr que d’augmenter brutalement les charges.'],
-    ['Épaule protégée', 'Séance A : épaule au repos. Séance B : épaule sollicitée uniquement à deux bras et sous la hauteur des épaules (SkiErg en amplitude courte, tirage, lancer poitrine, Pallof).'],
+    ['Épaule protégée', 'Séance A : épaule au repos. Séance B : épaule sollicitée uniquement à deux bras et sous la hauteur des épaules (extension triceps coudes au corps, tirage, lancer poitrine, Pallof).'],
     ['Cardio à part, guidé par les watts', 'Après les ateliers, le même programme vélo que Jallal, réglé sur sa propre puissance : un test de 20 min fixe ses zones, puis chaque intervalle a une plage de watts précise. Plus fiable que la fréquence cardiaque.'],
     ['Dos protégé', 'Charnière de hanche depuis une box, gainage anti-mouvement (dead bug, Pallof) plutôt que crunchs.'],
     ['Effort 1-10', 'Pas de charge maximale : chaque atelier se règle à l’effort visé de la semaine.'],

@@ -467,6 +467,6 @@
   // Liens internes (data-go)
   document.addEventListener('click', (ev) => { const g = ev.target.closest('[data-go]'); if (g && !ev.target.closest('button:not([data-go])')) location.hash = g.dataset.go; });
 
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {});
   route();
 })();

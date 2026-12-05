@@ -55,12 +55,12 @@
   function audio() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume(); } catch (e) { ac = null; } return ac; }
   ['touchstart', 'click'].forEach((ev) => document.addEventListener(ev, () => { if (ac) try { ac.resume(); } catch (e) {} }, { passive: true }));
   function beep(f, dur, delay = 0) {
-    try { if (!audio()) return; const t = ac.currentTime + delay, o = ac.createOscillator(), g = ac.createGain(); o.type = 'square'; o.frequency.value = f; g.gain.setValueAtTime(0.9, t); g.gain.setValueAtTime(0.9, t + dur - 0.02); g.gain.linearRampToValueAtTime(0.0001, t + dur); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur); } catch (e) {}
+    try { if (!audio()) return; const t = ac.currentTime + delay, o = ac.createOscillator(), g = ac.createGain(); o.type = 'square'; o.frequency.value = f; g.gain.setValueAtTime(1, t); g.gain.setValueAtTime(1, t + dur - 0.02); g.gain.linearRampToValueAtTime(0.0001, t + dur); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur); } catch (e) {}
   }
   function say(txt) { try { if (!T || !T.voice || !window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.lang = 'fr-FR'; u.rate = 1.05; speechSynthesis.speak(u); } catch (e) {} }
   async function lock(on) {
     try {
-      if (on && 'wakeLock' in navigator) { wake = await navigator.wakeLock.request('screen'); }
+      if (on && 'wakeLock' in navigator) { if (!wake || wake.released) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { if (T && T.running && !T.finished && document.visibilityState === 'visible') lock(true); }); } }
       else if (on) wake = null;
       if (!on && wake) { await wake.release(); wake = null; }
     } catch (e) { wake = null; }
@@ -74,7 +74,7 @@
   const ft = $('#ft');
   let T = null, tick = null, cueNodes = [];
   const HORIZON = 600;
-  function cue(f, dur, at) { try { if (!ac || at < 0) return; const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain(); o.type = 'square'; o.frequency.value = f; g.gain.setValueAtTime(0.9, t); g.gain.setValueAtTime(0.9, t + dur - 0.02); g.gain.linearRampToValueAtTime(0.0001, t + dur); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur); cueNodes.push({ o, t }); } catch (e) {} }
+  function cue(f, dur, at) { try { if (!ac || at < 0) return; const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain(); o.type = 'square'; o.frequency.value = f; g.gain.setValueAtTime(1, t); g.gain.setValueAtTime(1, t + dur - 0.02); g.gain.linearRampToValueAtTime(0.0001, t + dur); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur); cueNodes.push({ o, t }); } catch (e) {} }
   function clearCues() { const now = ac ? ac.currentTime : 0; cueNodes.forEach((n) => { if (n.t > now + 0.05) try { n.o.stop(0); } catch (e) {} }); cueNodes = []; }
   function scheduleCues() {
     clearCues(); if (!T || !T.running || !T.sound || !audio()) return;
@@ -213,7 +213,7 @@
       <div class="small" style="opacity:.85">${P.cycle}</div>
       <h2 style="margin:2px 0 0">${doneN === 0 ? `Bienvenue${name} !` : doneN === N ? `Cycle terminé${name} !` : `Bravo${name}, continue !`}</h2>
       <div class="progress"><div style="width:${(doneN / N) * 100}%"></div></div>
-      <div class="small muted">${doneN} / ${N} séances · ${P.nWeeks} semaines · ≈ 50 à 65 min par séance</div>
+      <div class="small muted">${doneN} / ${N} séances · ${P.nWeeks} semaines · ≈ 90 à 100 min par séance</div>
       ${next ? `<div style="margin-top:12px"><button class="btn white block" data-go="s/${next}">${state.logs[next] ? 'Reprendre' : 'Commencer'} : ${sessLabel(next)}</button></div>`
              : `<div style="margin-top:12px"><button class="btn white block" data-go="tests">Voir et exporter le bilan</button></div>`}
     </div>`;
@@ -254,11 +254,13 @@
     const warm = [...P.warmup.common, ...P.warmup[s]];
     html += `<div class="section-title">1 · Échauffement (≈ 12 min)</div><div class="card">`;
     for (const it of warm) html += `<div class="warm"><button class="check ${log.warm[it.id] ? 'on' : ''}" data-warm="${it.id}">${log.warm[it.id] ? '✓' : ''}</button><div class="txt"><div><b>${esc(it.name)}</b></div><div class="muted small">${esc(it.dose)}</div></div>${it.video ? `<a class="video" href="${it.video}" target="_blank" rel="noopener">▶ Vidéo</a>` : ''}</div>`;
-    html += `<div class="warm"><div class="txt muted small">Ou suivre la ${esc(P.warmup.full.name.toLowerCase())}</div><a class="video" href="${P.warmup.full.video}" target="_blank" rel="noopener">▶ Vidéo</a></div></div>`;
+    html += `<p class="muted small" style="margin:8px 0 0">Même échauffement que le programme de Jallal, avec la version adaptée à l’épaule quand c’est indiqué.</p></div>`;
 
     // Ateliers
     html += `<div class="section-title">${nx()} · Les ${S.list.length} ateliers · ${W.rounds} tours</div>
       <div class="card"><p class="small" style="margin:0 0 10px">Enchaîne les ateliers dans l’ordre : <b>${W.work}" de travail</b>, <b>${W.rest}" de récup</b> (le temps de passer à l’atelier suivant), puis <b>${tSec(W.br)}</b> de récup à la fin de chaque tour. Le chrono annonce chaque atelier et bipe à mi-parcours et sur les 5 dernières secondes.</p>
+      <div class="small" style="margin:0 0 6px"><b>Avant de commencer, regarde les ${S.list.length} vidéos :</b></div>
+      <div class="vids">${S.list.map((id, i) => { const ex = P.exercises[id], v = ex.video || ex.videoAlt; return v ? `<a class="video" href="${v}" target="_blank" rel="noopener">▶ ${i + 1}. ${esc(ex.name.replace(/\s*\(.*\)/, ''))}</a>` : `<span class="pill grey">${i + 1}. ${esc(ex.name)} : pas de vidéo</span>`; }).join('')}</div>
       <button class="btn block" data-timer="circuit">▶ Lancer le chrono des ateliers · ${mins(P.duration(C))}</button>${log.circuitSec ? `<div class="muted small" style="margin-top:6px">Ateliers chronométrés : ${mmss(log.circuitSec)}</div>` : ''}</div>`;
     S.list.forEach((id, i) => {
       const ex = P.exercises[id], last = lastNote(id, key);

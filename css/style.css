@@ -140,6 +140,7 @@ label.f { display: block; font-size: 14px; color: var(--muted); margin: 10px 0 4
 .zone.z1 { background: var(--z1); } .zone.z2 { background: var(--z2); } .zone.z3 { background: var(--z3); } .zone.z4 { background: var(--z4); } .zone.z5 { background: #a855f7; } .zone.z6 { background: #b91c1c; } .zone.z7 { background: #111827; }
 ul.seg { list-style: none; padding: 0; } ul.seg li { padding: 5px 0; border-top: 1px solid var(--line); margin: 0; } ul.seg li:first-child { border-top: 0; }
 .ft.z1, .ft.z2 { background: #d1fae5; color: #064e3b; } .ft.z3 { background: #fbbf24; color: #1c1c1a; } .ft.z4 { background: #ef4444; color: #fff; } .ft.z5 { background: #7c3aed; color: #fff; } .ft.z6 { background: #991b1b; color: #fff; } .ft.z7 { background: #111827; color: #fff; }
+.vids { display: flex; flex-direction: column; gap: 6px; margin: 0 0 12px; } .vids .video { white-space: normal; }
 .pill.warnp { background: var(--warn-soft); color: var(--warn); }
 
 table.cmp { width: 100%; border-collapse: collapse; font-size: 14px; }

@@ -1,10 +1,8 @@
 // STL Come-back : contenu du programme
 // Cycle 2 · Cross-training en ateliers (6 semaines, 2 séances / semaine)
-// Les vidéos « yt() » ont été vérifiées (existence + titre) via l'API oEmbed de YouTube le 29/10/2026.
-// Les nouveaux ateliers renvoient vers une recherche YouTube (« ytq() ») : le lien ne peut pas casser.
+// Les vidéos « yt() » ont toutes été vérifiées (existence + titre) via l'API oEmbed de YouTube le 05/12/2026.
 
 const yt = (id) => `https://www.youtube.com/watch?v=${id}`;
-const ytq = (q) => `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
 
 const PROGRAM = {
   title: 'STL Come-back',
@@ -12,23 +10,23 @@ const PROGRAM = {
 
   // Format des ateliers par semaine : travail / récup (s), nombre de tours, récup entre tours (s), effort visé, finisher
   weeks: [
-    { n: 1, name: 'Découverte', work: 30, rest: 30, rounds: 2, br: 90, rpe: '5', finisher: 0,
-      goal: "Apprendre les 6 ateliers et le rythme 30\"/30\". Effort facile (5/10) : on cherche les bonnes charges et les bonnes variantes. Bilan de départ à la séance A." },
+    { n: 1, name: 'Découverte', work: 30, rest: 30, rounds: 3, br: 90, rpe: '5', finisher: 0,
+      goal: "Apprendre les 6 ateliers et le rythme 30\"/30\" sur 3 tours. Effort facile (5/10) : on cherche les bonnes charges et les bonnes variantes. Bilan de départ à la séance A." },
     { n: 2, name: 'Ancrage', work: 30, rest: 30, rounds: 3, br: 90, rpe: '6', finisher: 4,
-      goal: "Un tour de plus. Toujours 30\"/30\", effort modéré (6/10). Premier finisher court en fin de séance." },
+      goal: "Même format, effort modéré (6/10). Premier finisher court en fin d'ateliers." },
     { n: 3, name: 'Développement', work: 40, rest: 20, rounds: 3, br: 90, rpe: '7', finisher: 6,
       goal: "L'effort passe à 40\" et la récup tombe à 20\". Les ateliers s'enchaînent vraiment : effort 7/10." },
-    { n: 4, name: 'Intensification', work: 40, rest: 20, rounds: 4, br: 90, rpe: '7-8', finisher: 8,
-      goal: "4 tours en 40\"/20\" : la semaine la plus volumineuse. Garder une technique propre jusqu'au dernier tour." },
-    { n: 5, name: 'Pic', work: 45, rest: 15, rounds: 4, br: 120, rpe: '8', finisher: 8,
-      goal: "45\"/15\" : récup très courte, c'est la semaine la plus intense du cycle (8/10). 2' entre les tours pour souffler." },
-    { n: 6, name: 'Récupération & bilan', work: 30, rest: 30, rounds: 2, br: 90, rpe: '5-6', finisher: 0,
-      goal: "On redescend en 30\"/30\" sur 2 tours pour récupérer, puis bilan final à la séance B. Export du bilan PDF." },
+    { n: 4, name: 'Intensification', work: 40, rest: 20, rounds: 4, br: 60, rpe: '7-8', finisher: 0,
+      goal: "4 tours en 40\"/20\" avec seulement 1' entre les tours : la semaine la plus volumineuse. Pas de finisher, le vélo est long. Garder une technique propre jusqu'au dernier tour." },
+    { n: 5, name: 'Pic', work: 45, rest: 15, rounds: 3, br: 120, rpe: '8', finisher: 3,
+      goal: "45\"/15\" : récup très courte, c'est la semaine la plus intense du cycle (8/10). 3 tours, 2' entre les tours pour souffler, finisher très court." },
+    { n: 6, name: 'Récupération & bilan', work: 30, rest: 30, rounds: 3, br: 90, rpe: '5-6', finisher: 0,
+      goal: "On redescend en 30\"/30\" pour récupérer, puis bilan final à la séance B. Export du bilan PDF." },
   ],
 
   // Les ateliers. shoulder : 'repos' (épaule au repos) ou 'deux bras' (épaule sollicitée, toujours à deux bras, sous la hauteur des épaules)
   exercises: {
-    // ---------- Séance A : jambes, cardio, gainage (épaule au repos) ----------
+    // ---------- Séance A : jambes et gainage (épaule au repos) ----------
     squatbox: {
       tip: 'Charge collée à la poitrine, fesses vers la box, pousse dans les talons.',
       name: 'Squat gobelet sur box', shoulder: 'repos', kind: 'charge',
@@ -37,13 +35,13 @@ const PROGRAM = {
       caution: 'Épaule : la charge reste collée à la poitrine, les bras ne se lèvent pas. Dos : descendre seulement jusqu’à la box.',
       alt: 'Squat au poids du corps sur box, bras croisés sur la poitrine.',
     },
-    velo: {
-      tip: "Accélère franchement, mains posées sans t'appuyer.",
-      name: 'Vélo : accélérations', shoulder: 'repos', kind: 'cardio',
-      muscles: 'Cardio, jambes', video: null, videoAlt: null,
-      cues: ['Pendant le travail : accélérer franchement (80 à 100 tours/min, résistance moyenne)', 'Pendant la récup : rester assise et pédaler tout doucement', 'Garder les mains posées sur le guidon sans s’y appuyer'],
-      caution: 'Air bike (vélo à bras) : uniquement avec les jambes, bras posés sur le support fixe.',
-      alt: 'Rameur jambes seules, ou montées de genoux sur place.',
+    genoudebout: {
+      tip: 'Un pied devant, pousse dans le talon pour te relever, redescends un genou après l’autre.',
+      name: 'Genou au sol / debout alterné', shoulder: 'repos', kind: 'charge',
+      muscles: 'Quadriceps, fessiers, équilibre, gainage', video: yt('a2uFRFP1Scs'), videoAlt: yt('qNw1VXN4BGs'),
+      cues: ['Départ à genoux sur un tapis ou un coussin, buste droit', 'Poser un pied devant, se relever en poussant dans le talon avant, puis ramener l’autre pied', 'Redescendre un genou après l’autre et changer de jambe d’appui à chaque répétition'],
+      caution: 'Épaule au repos : les mains ne poussent pas sur les cuisses ni au sol. Dos : buste droit, descente contrôlée. Genoux toujours sur un coussin.',
+      alt: 'Montées sur box au poids du corps.',
     },
     stepup: {
       tip: 'Pousse dans le talon sur la box, redescends en contrôlant.',
@@ -54,43 +52,43 @@ const PROGRAM = {
       alt: 'Fente arrière avec appui à une barre.',
     },
     hipthrust: {
-      tip: 'Serre les fessiers en haut, sans cambrer.',
-      name: 'Pont fessier (puis hip thrust sur banc)', shoulder: 'repos', kind: 'charge',
-      muscles: 'Fessiers, ischio-jambiers', video: yt('m7qQiAUcWaE'), videoAlt: yt('MQ_pHfRk8xI'),
-      cues: ['Semaines 1-2 : au sol, pieds près des fesses', 'À partir de la semaine 3 : haut du dos sur un banc, haltère posé sur les hanches (avec une serviette)', 'Serrer les fessiers en haut, sans cambrer le bas du dos'],
-      caution: 'Dos : en haut, bassin légèrement basculé vers l’arrière. Le mouvement vient des fesses.',
-      alt: 'Machine à fessiers si disponible.',
+      tip: 'Barre dans le pli de la hanche, serre les fessiers en haut, sans cambrer.',
+      name: 'Hip thrust à la barre lestée', shoulder: 'repos', kind: 'charge',
+      muscles: 'Fessiers, ischio-jambiers', video: yt('hb85uU37GRg'), videoAlt: yt('289C8n562vs'),
+      cues: ['Haut du dos sur un banc, barre lestée posée dans le pli de la hanche avec une mousse ou une serviette', 'Pieds à plat, écartés largeur de hanches : en haut, les tibias sont verticaux', 'Monter en serrant les fessiers, menton rentré, puis redescendre en contrôlant'],
+      caution: 'Dos : en haut, bassin légèrement basculé vers l’arrière, le bas du dos ne se creuse pas. Charge légère au départ (barre seule ou petits disques), puis progresser. Épaule : les mains tiennent seulement la barre en place, elles ne tirent pas.',
+      alt: 'Pont fessier au sol, haltère posé sur les hanches.',
     },
     farmer: {
       tip: 'Épaules basses, buste droit, petits pas rapides.',
       name: 'Marche du fermier (deux charges)', shoulder: 'deux bras', kind: 'charge',
-      muscles: 'Gainage, avant-bras, stabilité des épaules', video: null, videoAlt: ytq('marche du fermier farmer walk technique'),
+      muscles: 'Gainage, avant-bras, stabilité des épaules', video: yt('C-WP-tsb01c'), videoAlt: yt('yy-xTL4jdjY'),
       cues: ['Une charge dans chaque main, toujours le même poids des deux côtés', 'Épaules basses et en arrière, buste droit, petits pas rapides', 'Faire des allers-retours sur 10 à 15 m'],
       caution: 'Épaule : charge légère au départ (4 à 8 kg par main). Jamais une seule charge d’un côté. Arrêter si l’épaule opérée tire.',
       alt: 'Tenue statique des deux charges, debout, bras le long du corps.',
     },
-    deadbug: {
-      tip: 'Bas du dos plaqué au sol, souffle en tendant.',
-      name: 'Dead bug', shoulder: 'repos', kind: 'gainage',
-      muscles: 'Abdominaux profonds (transverse), stabilité du bassin', video: yt('zJMNbNYYrsY'), videoAlt: yt('gZtAwS79jJw'),
-      cues: ['Sur le dos, bas du dos plaqué au sol, genoux à 90°', 'Tendre bras et jambe opposés en soufflant, sans que le dos se décolle', 'Revenir et changer de côté'],
-      caution: 'Épaule : si lever le bras opéré gêne, garder les bras posés au sol et ne bouger que les jambes.',
-      alt: 'Version jambes seules.',
+    extjambes: {
+      tip: 'Bas du dos plaqué au sol, tends les jambes en soufflant.',
+      name: 'Extension des jambes, couché sur le dos', shoulder: 'repos', kind: 'gainage',
+      muscles: 'Abdominaux (transverse, grand droit), stabilité du bassin', video: yt('FpAv9B1ryeE'), videoAlt: yt('UvcTNVbjTYo'),
+      cues: ['Allongée sur le dos, bras posés au sol le long du corps, genoux ramenés au-dessus des hanches', 'Tendre les deux jambes devant soi en soufflant, à une hauteur qui permet de garder le bas du dos plaqué', 'Ramener les genoux et recommencer, sans élan'],
+      caution: 'Dos : plus les jambes descendent, plus c’est dur. Si le bas du dos se décolle, tendre les jambes plus haut ou une seule jambe à la fois. Épaule au repos : les bras restent posés.',
+      alt: 'Extension d’une jambe à la fois.',
     },
 
     // ---------- Séance B : corps entier (épaule seulement à deux bras) ----------
-    rameur: {
-      tip: 'Jambes, buste, bras. Coudes près du corps.',
-      name: 'Rameur', shoulder: 'deux bras', kind: 'cardio',
-      muscles: 'Cardio, jambes, dos', video: null, videoAlt: ytq('technique rameur concept2 débutant'),
-      cues: ['Ordre : jambes, puis buste, puis bras ; retour dans l’ordre inverse', 'Tirer la poignée jusqu’au bas des côtes, coudes près du corps', 'Cadence modérée (22 à 26 coups/min) : c’est la poussée des jambes qui compte'],
-      caution: 'Épaule : tirage à deux bras uniquement, coudes près du corps. Si l’épaule gêne, remplacer par le vélo.',
-      alt: 'Vélo.',
+    triceps: {
+      tip: 'Coudes collés au corps, seuls les avant-bras bougent.',
+      name: 'Extension triceps à la poulie ou à l’élastique (deux bras)', shoulder: 'deux bras', kind: 'charge',
+      muscles: 'Triceps, gainage', video: yt('jUUtHr42ra0'), videoAlt: yt('IH3w7O5UWKU'),
+      cues: ['Debout face à la poulie haute (corde ou barre) ou à un élastique accroché en hauteur, une main de chaque côté', 'Coudes collés contre le corps, à hauteur de la taille : pousser vers le bas jusqu’à bras tendus', 'Remonter lentement jusqu’à hauteur de poitrine, sans que les coudes avancent ni que les épaules montent'],
+      caution: 'Épaule : les coudes restent le long du corps, les mains ne remontent jamais au-dessus de la poitrine. Toujours à deux bras, charge légère. Version au-dessus de la tête exclue.',
+      alt: 'Curl biceps aux haltères, deux bras ensemble, coudes collés au corps.',
     },
     kbdeadlift: {
       tip: 'Dos plat, ce sont les hanches qui travaillent.',
       name: 'Soulevé de terre kettlebell depuis une box', shoulder: 'deux bras', kind: 'charge',
-      muscles: 'Fessiers, ischio-jambiers, dos', video: null, videoAlt: ytq('soulevé de terre kettlebell technique débutant'),
+      muscles: 'Fessiers, ischio-jambiers, dos', video: yt('7SeG6G64zCA'), videoAlt: yt('dKb9-lTa8dQ'),
       cues: ['Kettlebell posée sur une box basse ou un step (on ne descend pas jusqu’au sol)', 'Reculer les fesses, dos plat, saisir la poignée à deux mains, bras tendus', 'Se relever en poussant dans les talons et en serrant les fessiers'],
       caution: 'Dos (lombalgie récente) : charge modérée, dos neutre, aucune douleur. Les bras ne tirent pas : ce sont les hanches qui travaillent.',
       alt: 'Pont fessier au sol.',
@@ -98,7 +96,7 @@ const PROGRAM = {
     medball: {
       tip: 'Deux mains, à hauteur de poitrine, jamais au-dessus de la tête.',
       name: 'Lancer de ballon médicinal poitrine (deux mains)', shoulder: 'deux bras', kind: 'charge',
-      muscles: 'Pectoraux, triceps, gainage, explosivité', video: null, videoAlt: ytq('medicine ball chest pass mur deux mains'),
+      muscles: 'Pectoraux, triceps, gainage, explosivité', video: yt('0lokMwv2tq4'), videoAlt: yt('FKReJaAUKsk'),
       cues: ['Face à un mur, à 1 à 2 m, ballon tenu à deux mains contre la poitrine', 'Pousser le ballon droit devant, à hauteur de poitrine, et le rattraper à deux mains', 'Semaines 1-2 : pousser sans lâcher le ballon'],
       caution: 'Épaule : ballon léger (1 à 3 kg), jamais au-dessus de la tête, toujours à deux mains.',
       alt: 'Poussée à deux mains d’un élastique accroché derrière soi.',
@@ -106,7 +104,7 @@ const PROGRAM = {
     fentes: {
       tip: 'Buste droit, genou arrière vers le sol, pousse dans le talon avant.',
       name: 'Fentes arrière alternées', shoulder: 'repos', kind: 'charge',
-      muscles: 'Fessiers, quadriceps, équilibre', video: null, videoAlt: ytq('fente arrière alternée technique'),
+      muscles: 'Fessiers, quadriceps, équilibre', video: yt('Zz8DrsAUIZo'), videoAlt: yt('9i4YcNHiKbU'),
       cues: ['Reculer une jambe, descendre le genou arrière vers le sol, buste droit', 'Revenir en poussant dans le talon de la jambe avant, alterner', 'Amplitude confortable, sans à-coups'],
       caution: 'Poids du corps au départ, puis haltères légers bras le long du corps, des deux côtés. Se tenir à une barre si l’équilibre manque.',
       alt: 'Step-up sur box.',
@@ -114,7 +112,7 @@ const PROGRAM = {
     tirage: {
       tip: 'Deux bras, coudes près du corps, serre les omoplates.',
       name: 'Tirage horizontal à l’élastique (deux bras)', shoulder: 'deux bras', kind: 'charge',
-      muscles: 'Milieu du dos, arrière d’épaule, coiffe', video: yt('w2Q7LbkhtLI'), videoAlt: yt('EL147ZCxp9s'),
+      muscles: 'Milieu du dos, arrière d’épaule, coiffe', video: yt('iHk47Ot8WL4'), videoAlt: yt('WugbiYEF5z4'),
       cues: ['Élastique accroché à hauteur de poitrine, une poignée dans chaque main', 'Tirer vers le nombril en serrant les omoplates, coudes près du corps', 'Revenir lentement, sans hausser les épaules'],
       caution: 'Épaule : toujours à deux bras, élastique léger à moyen, aucune douleur.',
       alt: 'Rowing assis à la poulie basse, prise neutre.',
@@ -125,37 +123,33 @@ const PROGRAM = {
       muscles: 'Obliques, gainage anti-rotation', video: yt('dBAmQ9bx3JA'), videoAlt: yt('LA6Uc5yIV1c'),
       cues: ['De profil par rapport à l’élastique ou à la poulie (hauteur poitrine), poignée tenue à deux mains', 'Pousser droit devant, tenir 2 s sans laisser le buste tourner, revenir', 'Changer de côté à chaque tour'],
       caution: 'Les deux mains restent sur la poignée. Excellent pour le dos : le tronc résiste à la rotation.',
-      alt: 'Dead bug.',
+      alt: 'Extension des jambes, couché sur le dos.',
     },
   },
 
   sessions: {
-    A: { name: 'Jambes, cardio & gainage', short: 'Jambes & cardio', list: ['squatbox', 'velo', 'stepup', 'hipthrust', 'farmer', 'deadbug'],
+    A: { name: 'Jambes & gainage', short: 'Jambes & gainage', list: ['squatbox', 'genoudebout', 'stepup', 'hipthrust', 'farmer', 'extjambes'],
          finisher: { name: 'EMOM squats sur box', how: 'Au début de chaque minute : 10 squats sur box au poids du corps, puis récupère jusqu’à la minute suivante.', reps: '10 squats', video: null },
          cooldown: ['Vélo très facile 3 min', 'Quadriceps debout en se tenant – 2 × 20 s par jambe', 'Fessiers allongée (jambe en « 4 ») – 2 × 20 s', 'Ischio-jambiers allongée avec une sangle – 2 × 20 s', 'Respiration lente allongée, 1 min'] },
-    B: { name: 'Corps entier', short: 'Corps entier', list: ['rameur', 'kbdeadlift', 'medball', 'fentes', 'tirage', 'pallof'],
+    B: { name: 'Corps entier', short: 'Corps entier', list: ['triceps', 'kbdeadlift', 'medball', 'fentes', 'tirage', 'pallof'],
          finisher: { name: 'Tabata vélo', how: '20" d’accélération sur le vélo / 10" de pédalage très lent. Aucune sollicitation de l’épaule.', reps: 'vélo', video: null, tabata: true },
          cooldown: ['Vélo très facile 3 min', 'Étirement pectoraux au mur, bras bas (sans douleur) – 2 × 20 s', 'Étirement dos : mains sur un banc, reculer les fesses – 2 × 20 s', 'Mollets contre le mur – 20 s par jambe', 'Respiration lente allongée, 1 min'] },
   },
 
+  // Échauffement : les mêmes exercices que le programme de Jallal (Cycle Métabolique), avec la version épaule d'Estelle quand il le faut.
   warmup: {
     common: [
-      { id: 'velo', name: 'Vélo progressif', dose: '5 min, de très facile à facile', video: null },
-      { id: 'cheville', name: 'Chevilles et genoux', dose: '10 rotations par sens et par cheville, 10 flexions de genoux', video: yt('v2gBxsVJUbk') },
-      { id: 'hanche', name: 'Cercles de hanches', dose: '8 cercles par sens et par jambe, en se tenant', video: yt('VcpoDKlvEkk') },
-      { id: 'chatvache', name: 'Chat-vache', dose: '8 à 10 répétitions lentes, sans forcer', video: yt('r43PNCct6Yw') },
-      { id: 'omoplates', name: 'Mobilisation des omoplates', dose: '10 répétitions', video: yt('sruFaP52VRM') },
-      { id: 'rotelast', name: 'Rotation externe à l’élastique (activation coiffe)', dose: '15 par bras, élastique léger', video: yt('cTPhjO1Xoow') },
+      { id: 'bretzel', name: 'Préparation du pilier · Bretzel stretch', dose: '5 par côté', video: yt('r5n_PKqdUyw') },
+      { id: 'ischio', name: 'Étirement ischio-jambiers jambe fléchie', dose: '5 par côté', video: yt('RxEd4pN7CDs') },
+      { id: 'ours', name: 'Position ours vers planche', dose: '5 · épaule : appui bref, revenir en ours si l’épaule tire', video: yt('XqH46t5TD98') },
+      { id: 'planinv', name: 'Planche inversée', dose: '5 · épaule : genoux pliés (position de table), mains sous les épaules, arrêter si gêne', video: yt('NdX64aO3mzk') },
+      { id: 'rotext', name: 'Préparation au mouvement · Rotation externe d’épaule', dose: '10 par côté · épaule : coude collé au corps (pas bras à 90°), élastique léger', video: yt('cTPhjO1Xoow') },
+      { id: 'chenille', name: 'Chenille sur place', dose: '5 · épaule : marcher les mains jusqu’à la position ours seulement', video: yt('GHvax0fMF-E') },
+      { id: 'genousaut', name: 'Genou / debout / saut en longueur', dose: '5 · saut court, réception amortie', video: yt('xGtbZj9trDw') },
+      { id: 'epaule', name: 'Épaulé debout – haltère', dose: '10 · épaule : tirage sans réception, extension des hanches, haltères le long du corps', video: yt('cuo-s2VQm1w') },
     ],
-    A: [
-      { id: 'pontact', name: 'Pont fessier d’activation', dose: '12 répétitions au poids du corps', video: yt('m7qQiAUcWaE') },
-      { id: 'tour', name: 'Tour d’essai des ateliers', dose: '1 tour à vide, 20" par atelier, pour régler box et charges', video: null },
-    ],
-    B: [
-      { id: 'squatbanc', name: 'Assis-debout du banc au poids du corps', dose: '10 répétitions lentes', video: yt('D1IEI-lfLxU') },
-      { id: 'tour', name: 'Tour d’essai des ateliers', dose: '1 tour à vide, 20" par atelier, pour régler rameur, élastique et charges', video: null },
-    ],
-    full: { name: 'Routine guidée complète (7 min, kinésithérapeute)', video: yt('fc3K0AeEEdk') },
+    A: [],
+    B: [],
   },
 
   // Zones de puissance vélo : mêmes règles que le programme de Jallal (Cycle Métabolique).
@@ -199,15 +193,15 @@ const PROGRAM = {
   why: [
     ['Ateliers enchaînés', 'Le format cross-training (travail court, récup courte, plusieurs tours) fait travailler en même temps la force et le cardio, en moins de temps.'],
     ['Progression par le temps', 'On ne change pas les exercices : on allonge le travail (30" → 45"), on raccourcit la récup (30" → 15") et on ajoute des tours. Plus simple et plus sûr que d’augmenter brutalement les charges.'],
-    ['Épaule protégée', 'Séance A : épaule au repos. Séance B : épaule sollicitée uniquement à deux bras et sous la hauteur des épaules (rameur, tirage, lancer poitrine, Pallof).'],
+    ['Épaule protégée', 'Séance A : épaule au repos. Séance B : épaule sollicitée uniquement à deux bras et sous la hauteur des épaules (extension triceps coudes au corps, tirage, lancer poitrine, Pallof).'],
     ['Cardio à part, guidé par les watts', 'Après les ateliers, le même programme vélo que Jallal, réglé sur sa propre puissance : un test de 20 min fixe ses zones, puis chaque intervalle a une plage de watts précise. Plus fiable que la fréquence cardiaque.'],
-    ['Dos protégé', 'Charnière de hanche depuis une box, gainage anti-mouvement (dead bug, Pallof) plutôt que crunchs.'],
+    ['Dos protégé', 'Charnière de hanche depuis une box, gainage dos plaqué au sol (extension des jambes) et anti-rotation (Pallof) plutôt que crunchs.'],
     ['Effort 1-10', 'Pas de charge maximale : chaque atelier se règle à l’effort visé de la semaine.'],
   ],
 
   next: [
     { title: 'Cycle 3 · Cross-training intensifié (6 semaines)', points: [
-      'Passer à 3 séances par semaine : les 2 séances d’ateliers + 1 séance cardio seule (vélo ou rameur) pour approcher les 150 min d’endurance par semaine recommandées par l’OMS.',
+      'Passer à 3 séances par semaine : les 2 séances d’ateliers + 1 séance cardio seule (vélo) pour approcher les 150 min d’endurance par semaine recommandées par l’OMS.',
       'Nouveaux formats : AMRAP (le plus de tours possible en un temps donné) et « for time » courts, avec comptage des répétitions.',
       'Épaule : avec l’accord du kiné, réintroduire des pompes inclinées sur box puis un développé léger aux haltères à deux bras.',
       'Semaine 6 allégée + nouveaux tests.',

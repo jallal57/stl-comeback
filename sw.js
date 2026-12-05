@@ -1,5 +1,5 @@
 // Cache hors connexion. Changer VERSION à chaque mise à jour de l'app.
-const VERSION = 'stl-v9';
+const VERSION = 'stl-v10';
 const FILES = ['./', './index.html', './css/style.css', './js/program.js', './js/pdf.js', './js/app.js', './manifest.json',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png',
   'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
@@ -13,7 +13,9 @@ self.addEventListener('activate', (e) => {
 // Réseau d'abord (pour recevoir les mises à jour), cache si hors connexion
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(fetch(e.request).then((r) => {
+  // cache: 'no-cache' : redemande toujours le fichier au site, sans réutiliser la copie gardée 10 min par le navigateur
+  const same = new URL(e.request.url).origin === self.location.origin;
+  e.respondWith(fetch(e.request, same ? { cache: 'no-cache' } : undefined).then((r) => {
     const copy = r.clone(); caches.open(VERSION).then((c) => c.put(e.request, copy)); return r;
   }).catch(() => caches.match(e.request, { ignoreSearch: true })));
 });

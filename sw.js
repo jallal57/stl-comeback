@@ -1,5 +1,5 @@
 // Cache hors connexion. Changer VERSION à chaque mise à jour de l'app.
-const VERSION = 'stl-v11';
+const VERSION = 'stl-v12';
 const FILES = ['./', './index.html', './css/style.css', './js/program.js', './js/pdf.js', './js/app.js', './manifest.json',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png',
   'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];

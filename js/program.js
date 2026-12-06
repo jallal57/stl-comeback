@@ -27,7 +27,8 @@ const PROGRAM = {
   // Les ateliers. shoulder : 'repos' (épaule au repos) ou 'deux bras' (épaule sollicitée, toujours à deux bras, sous la hauteur des épaules)
   // Exercices repris du programme de Jallal (Cycle #1 - Fondations, 06/12/2026).
   exercises: {
-    // ---------- Séance A : haut du corps (genou au repos) ----------
+    // Abdos et gainage font partie des deux séances : Pallof + gainage latéral (A), Russian twist (B).
+    // ---------- Séance A : haut du corps + gainage (genou au repos) ----------
     devcouche: {
       tip: 'Hanches décollées du banc, coudes à 45°, descente lente.',
       name: 'Développé couché haltères – hanches dehors', shoulder: 'deux bras', kind: 'charge',
@@ -77,7 +78,7 @@ const PROGRAM = {
       alt: 'Gainage latéral sur les genoux.',
     },
 
-    // ---------- Séance B : bas du corps ----------
+    // ---------- Séance B : bas du corps + abdos ----------
     squat1: {
       tip: 'Une jambe, fesses vers le banc, effleure et remonte.',
       name: 'Squat 1 jambe – touche banc', shoulder: 'repos', kind: 'charge',
@@ -110,13 +111,13 @@ const PROGRAM = {
       caution: 'Débuter à deux jambes à l’aller et au retour. Genou : arrêter si le genou tire derrière. Épaule : bras posés, ils ne poussent pas.',
       alt: 'Leg curl à deux jambes sur le ballon.',
     },
-    pont3: {
-      tip: 'Serre les fessiers en haut, sans cambrer.',
-      name: 'Pont fessier – 3 distances', shoulder: 'repos', kind: 'charge',
-      muscles: 'Fessiers, ischio-jambiers', video: yt('m7qQiAUcWaE'), videoAlt: yt('MQ_pHfRk8xI'),
-      cues: ['Sur le dos, pieds à plat : faire quelques ponts pieds près des fesses', 'Puis pieds un peu plus loin, puis pieds loin (les ischio-jambiers travaillent plus)', 'Monter en serrant les fessiers, sans cambrer le bas du dos'],
-      caution: 'Dos : bassin légèrement basculé vers l’arrière en haut. Épaule : bras posés au sol.',
-      alt: 'Pont fessier à une seule distance.',
+    russian: {
+      tip: 'Buste incliné, dos droit, tourne les épaules d’un côté puis de l’autre.',
+      name: 'Russian twist assis', shoulder: 'deux bras', kind: 'gainage',
+      muscles: 'Obliques, grand droit, gainage', video: yt('ENvBFiUSqOk'), videoAlt: yt('enbZCGbtFws'),
+      cues: ['Assise au sol, genoux fléchis, talons posés, buste incliné en arrière (environ 45°), dos droit', 'Charge légère tenue à deux mains contre la poitrine, tourner le buste d’un côté puis de l’autre', 'Le mouvement vient du tronc ; expirer à chaque rotation'],
+      caution: 'Dos : talons au sol tant que le dos s’arrondit, amplitude modérée. Épaule : charge collée à la poitrine (2 à 5 kg), les bras ne s’écartent pas.',
+      alt: 'Russian twist sans charge, mains jointes.',
     },
     abduction: {
       tip: 'À quatre pattes, ouvre le genou sur le côté sans tourner le bassin.',
@@ -129,10 +130,10 @@ const PROGRAM = {
   },
 
   sessions: {
-    A: { name: 'Haut du corps', short: 'Haut du corps', list: ['devcouche', 'trx', 'wbuste', 'jamball', 'pallof', 'gainagelat'],
+    A: { name: 'Haut du corps & gainage', short: 'Haut du corps', list: ['devcouche', 'trx', 'wbuste', 'jamball', 'pallof', 'gainagelat'],
          finisher: { name: 'EMOM lancés JamBall', how: 'Au début de chaque minute : 8 lancés horizontaux à deux mains, puis récupère jusqu’à la minute suivante.', reps: '8 lancés', video: null },
          cooldown: ['Marche ou vélo très facile 3 min', 'Étirement pectoraux au mur, bras bas (sans douleur) – 2 × 20 s', 'Étirement dos : mains sur un banc, reculer les fesses – 2 × 20 s', 'Étirement triceps et trapèzes – 2 × 20 s', 'Respiration lente allongée, 1 min'] },
-    B: { name: 'Bas du corps', short: 'Bas du corps', list: ['squat1', 'rdl1', 'fentelat', 'legcurl', 'pont3', 'abduction'],
+    B: { name: 'Bas du corps & abdos', short: 'Bas du corps', list: ['squat1', 'rdl1', 'fentelat', 'legcurl', 'russian', 'abduction'],
          finisher: { name: 'Tabata vélo', how: '20" d’accélération sur le vélo / 10" de pédalage très lent. Aucune sollicitation de l’épaule.', reps: 'vélo', video: null, tabata: true },
          cooldown: ['Vélo très facile 3 min', 'Quadriceps debout en se tenant – 2 × 20 s par jambe', 'Fessiers allongée (jambe en « 4 ») – 2 × 20 s', 'Ischio-jambiers allongée avec une sangle – 2 × 20 s', 'Mollets contre le mur – 20 s par jambe'] },
   },
@@ -194,7 +195,7 @@ const PROGRAM = {
   why: [
     ['Ateliers enchaînés', 'Le format cross-training (travail court, récup courte, plusieurs tours) fait travailler en même temps la force et le cardio, en moins de temps.'],
     ['Progression par le temps', 'On ne change pas les exercices : on allonge le travail (30" → 45"), on raccourcit la récup (30" → 15") et on ajoute des tours. Plus simple et plus sûr que d’augmenter brutalement les charges.'],
-    ['Épaule protégée', 'Séance A (haut du corps) : épaule toujours sollicitée à deux bras, sous la hauteur des épaules, charges légères. Séance B (bas du corps) : épaule au repos.'],
+    ['Épaule protégée', 'Séance A (haut du corps) : épaule toujours sollicitée à deux bras, sous la hauteur des épaules, charges légères. Séance B (bas du corps) : épaule au repos, sauf le Russian twist (charge légère tenue contre la poitrine).'],
     ['Cardio à part, guidé par les watts', 'Après les ateliers, le même programme vélo que Jallal, réglé sur sa propre puissance : un test de 20 min fixe ses zones, puis chaque intervalle a une plage de watts précise. Plus fiable que la fréquence cardiaque.'],
     ['Dos protégé', 'Charnière de hanche sur une jambe, gainage latéral et anti-rotation (Pallof) plutôt que crunchs.'],
     ['Effort 1-10', 'Pas de charge maximale : chaque atelier se règle à l’effort visé de la semaine.'],
